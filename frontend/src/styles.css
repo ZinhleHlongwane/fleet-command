@@ -1204,3 +1204,108 @@ button.danger {
     width: 100%;
   }
 }
+
+
+/* Settings and Help pages */
+.sidebar-extra {
+  text-decoration: none;
+  border-radius: 12px;
+  transition: background 0.2s ease, color 0.2s ease;
+  cursor: pointer;
+}
+
+.sidebar-extra:hover,
+.sidebar-extra.active {
+  background: #193fa9;
+  color: white;
+}
+
+.settings-panel,
+.help-contact {
+  margin-bottom: 1.2rem;
+}
+
+.settings-details {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0;
+  margin: 0;
+}
+
+.settings-details > div {
+  padding: 1rem 0.75rem;
+  border-top: 1px solid var(--border);
+}
+
+.settings-details dt {
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  margin-bottom: 0.45rem;
+}
+
+.settings-details dd {
+  margin: 0;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.settings-status {
+  color: #4ade80;
+}
+
+.settings-note {
+  margin: 1rem 0 0;
+  padding: 0.9rem 1rem;
+  border-left: 3px solid var(--blue-light);
+  background: #142442;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  line-height: 1.6;
+}
+
+.help-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.2rem;
+}
+
+.help-topic {
+  position: relative;
+  min-width: 0;
+}
+
+.help-topic-number {
+  color: #60a5fa;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.help-topic h2,
+.help-contact h2 {
+  margin: 0.6rem 0;
+  font-size: 1.05rem;
+}
+
+.help-topic p,
+.help-contact p {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 0.88rem;
+  line-height: 1.65;
+}
+
+.help-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  margin-top: 1rem;
+}
+
+@media (max-width: 600px) {
+  .settings-details,
+  .help-grid {
+    grid-template-columns: 1fr;
+  }
+}
