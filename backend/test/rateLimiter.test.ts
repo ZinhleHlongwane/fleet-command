@@ -18,5 +18,7 @@ test("limits requests from the same client and returns a 429 response", async ()
   assert.equal(second.status, 200);
   assert.equal(third.status, 429);
   assert.deepEqual(third.body, { error: "Test rate limit reached" });
-  assert.ok(third.headers["ratelimit"]);
+  assert.equal(third.headers["x-ratelimit-limit"], "2");
+  assert.equal(third.headers["x-ratelimit-remaining"], "0");
+  assert.ok(Number(third.headers["retry-after"]) >= 1);
 });
