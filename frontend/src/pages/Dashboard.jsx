@@ -143,8 +143,8 @@ export default function Dashboard() {
       {error && <p className="error-text">{error}</p>}
       {showForm && (
         <form onSubmit={handleAddDrone} className="inline-form dashboard-add-form">
-          <input placeholder="Call sign (e.g. FALCON-3)" value={callSign} onChange={(event) => setCallSign(event.target.value)} required />
-          <input placeholder="Model (e.g. Skyhawk X200)" value={model} onChange={(event) => setModel(event.target.value)} required />
+          <input aria-label="Drone call sign" placeholder="Call sign (e.g. FALCON-3)" value={callSign} onChange={(event) => setCallSign(event.target.value)} required />
+          <input aria-label="Drone model" placeholder="Model (e.g. Skyhawk X200)" value={model} onChange={(event) => setModel(event.target.value)} required />
           <button type="submit">Save Drone</button>
         </form>
       )}
