@@ -1,7 +1,31 @@
 import { useAuth } from "../context/AuthContext";
 
+// The login API includes operator details in both the response body and JWT.
+// Older browser sessions may have a token but an incomplete cached operator,
+// so use the token claims as a read-only display fallback.
+function getTokenOperator() {
+  try {
+    const token = localStorage.getItem("fleet_token");
+    if (!token) return null;
+
+    const payload = token.split(".")[1];
+    if (!payload) return null;
+
+    const base64 = payload.replace(/-/g, "+").replace(/_/g, "/");
+    const decoded = atob(base64.padEnd(Math.ceil(base64.length / 4) * 4, "="));
+    return JSON.parse(decoded);
+  } catch {
+    return null;
+  }
+}
+
 export default function Settings() {
   const { operator } = useAuth();
+  const tokenOperator = getTokenOperator();
+
+  const name = operator?.name || tokenOperator?.name;
+  const email = operator?.email || tokenOperator?.email;
+  const id = operator?.id ?? tokenOperator?.id ?? tokenOperator?.sub;
 
   return (
     <div className="page">
@@ -21,9 +45,9 @@ export default function Settings() {
           </div>
         </div>
         <dl className="settings-details">
-          <div><dt>Name</dt><dd>{operator?.name || "Not available"}</dd></div>
-          <div><dt>Email address</dt><dd>{operator?.email || "Not available"}</dd></div>
-          <div><dt>Account ID</dt><dd>{operator?.id ?? "Not available"}</dd></div>
+          <div><dt>Name</dt><dd>{name || "Not available"}</dd></div>
+          <div><dt>Email address</dt><dd>{email || "Not available"}</dd></div>
+          <div><dt>Account ID</dt><dd>{id ?? "Not available"}</dd></div>
           <div><dt>Session</dt><dd><span className="settings-status">Signed in</span></dd></div>
         </dl>
       </section>
