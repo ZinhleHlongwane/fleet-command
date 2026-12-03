@@ -34,15 +34,15 @@ export default function Navbar() {
         </nav>
 
         <div className="sidebar-bottom">
-          <div className="sidebar-extra">
+          <NavLink to="/settings" className="sidebar-extra">
             <span>⚙</span>
             Settings
-          </div>
+          </NavLink>
 
-          <div className="sidebar-extra">
+          <NavLink to="/help" className="sidebar-extra">
             <span>?</span>
             Help
-          </div>
+          </NavLink>
 
           {operator && (
             <div className="sidebar-account">
