@@ -262,3 +262,85 @@ test("allows drone creation with a valid authentication token", async (t) => {
   assert.equal(response.body.model, "DJI Mavic 3");
   assert.equal(queryMock.mock.callCount(), 1);
 });
+
+
+test("rejects telemetry submissions without an authentication token", async () => {
+  const response = await request(app)
+    .post("/api/telemetry/drone/1")
+    .send({
+      battery_percent: 80,
+      pos_x: 10,
+      pos_y: 20,
+    });
+
+  assert.equal(response.status, 401);
+  assert.equal(response.body.error, "You must be logged in to do that");
+});
+
+test("rejects telemetry submissions with an invalid authentication token", async () => {
+  const response = await request(app)
+    .post("/api/telemetry/drone/1")
+    .set("Authorization", "Bearer invalid-token")
+    .send({
+      battery_percent: 80,
+      pos_x: 10,
+      pos_y: 20,
+    });
+
+  assert.equal(response.status, 401);
+  assert.equal(response.body.error, "Your session has expired, please log in again");
+});
+
+test("allows authenticated operators to submit telemetry", async (t) => {
+  const token = jwt.sign(
+    { id: 1, email: "test@example.com", name: "Test Operator" },
+    process.env.JWT_SECRET as string
+  );
+
+  const telemetry = {
+    id: 1,
+    drone_id: 1,
+    battery_percent: 80,
+    pos_x: 10,
+    pos_y: 20,
+    recorded_at: new Date().toISOString(),
+  };
+
+  const queryMock = mock.method(
+    db,
+    "query",
+    async (...args: Parameters<typeof db.query>) => {
+      const sql = String(args[0]);
+
+      if (sql.includes("SELECT id FROM drones")) {
+        return mockRows([{ id: 1 }]);
+      }
+
+      if (sql.includes("INSERT INTO telemetry_logs")) {
+        return mockRows([telemetry]);
+      }
+
+      if (sql.includes("UPDATE drones")) {
+        return mockRows([]);
+      }
+
+      throw new Error("Unexpected database query");
+    }
+  );
+
+  t.after(() => queryMock.mock.restore());
+
+  const response = await request(app)
+    .post("/api/telemetry/drone/1")
+    .set("Authorization", `Bearer ${token}`)
+    .send({
+      battery_percent: 80,
+      pos_x: 10,
+      pos_y: 20,
+    });
+
+  assert.equal(response.status, 201);
+  assert.equal(response.body.drone_id, 1);
+  assert.equal(response.body.battery_percent, 80);
+  assert.equal(queryMock.mock.callCount(), 3);
+});
