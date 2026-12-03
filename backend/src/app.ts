@@ -3,6 +3,7 @@
 
 import express from "express";
 import cors from "cors";
+import helmet from "helmet";
 
 import authRoutes = require("./routes/auth.routes");
 import droneRoutes = require("./routes/drones.routes");
@@ -12,6 +13,8 @@ import { errorHandler } from "./middleware/errorHandler";
 
 const app = express();
 
+// Set security-related HTTP response headers before handling requests.
+app.use(helmet());
 app.use(cors());
 app.use(express.json());
 
