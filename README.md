@@ -391,7 +391,7 @@ Rebuilding the same domain helped me understand that the technology changes, but
 - [x] Add input-validation tests
 - [x] Protect the telemetry write endpoint
 - [x] Add Helmet
-- [ ] Add rate limiting
+- [x] Add rate limiting
 - [x] Add GitHub Actions for backend tests
 - [ ] Add WebSockets for live telemetry
 - [ ] Add operator and admin roles
