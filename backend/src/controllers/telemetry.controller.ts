@@ -5,6 +5,7 @@
 import db = require("../config/db");
 import { ApiError } from "../middleware/errorHandler";
 import asyncHandler = require("../utils/asyncHandler");
+import { broadcastTelemetry } from "../realtime/telemetrySocket";
 
 interface TelemetryRow {
   id: number;
@@ -62,7 +63,10 @@ const recordTelemetry = asyncHandler(async (req, res) => {
     [battery_percent, pos_x, pos_y, droneId]
   );
 
-  res.status(201).json(logResult.rows[0] as TelemetryRow);
+  const telemetry = logResult.rows[0] as TelemetryRow;
+  broadcastTelemetry(telemetry);
+
+  res.status(201).json(telemetry);
 });
 
 export { getTelemetryForDrone, recordTelemetry };
