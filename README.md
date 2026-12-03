@@ -277,7 +277,7 @@ All API routes begin with:
 | Method | Route | Auth | Purpose |
 |---|---|---|---|
 | GET | `/telemetry/drone/:droneId` | No | View telemetry history |
-| POST | `/telemetry/drone/:droneId` | No | Log a telemetry reading |
+| POST | `/telemetry/drone/:droneId` | Yes | Log a telemetry reading |
 
 Protected routes expect:
 
@@ -384,27 +384,15 @@ Using `pg` without an ORM forced me to work directly with SQL queries, joins and
 
 Rebuilding the same domain helped me understand that the technology changes, but the underlying engineering problems stay similar: authentication, validation, state changes, persistence and API design.
 
-## Known limitation
-
-The telemetry write endpoint currently does not require authentication:
-
-```text
-POST /telemetry/drone/:droneId
-```
-
-That means a client can currently submit a telemetry reading without being an authenticated operator.
-
-This is one of the first security improvements I plan to make.
-
 ## What's next
 
 - [x] Migrate backend from JavaScript to TypeScript
 - [x] Add backend tests with Node.js test runner and Supertest
 - [x] Add input-validation tests
-- [ ] Protect the telemetry write endpoint
-- [ ] Add Helmet
+- [x] Protect the telemetry write endpoint
+- [x] Add Helmet
 - [ ] Add rate limiting
-- [ ] Add GitHub Actions for backend tests
+- [x] Add GitHub Actions for backend tests
 - [ ] Add WebSockets for live telemetry
 - [ ] Add operator and admin roles
 - [ ] Add pagination to missions and telemetry
