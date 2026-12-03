@@ -22,7 +22,7 @@ function broadcastTelemetry(data: unknown): void {
   }
 }
 
-function attachTelemetryWebSocket(server: Server): void {
+function attachTelemetryWebSocket(server: Server): any {
   const webSocketServer = new WebSocket.Server({
     server,
     path: "/ws",
@@ -39,6 +39,8 @@ function attachTelemetryWebSocket(server: Server): void {
       clients.delete(socket);
     });
   });
+
+  return webSocketServer;
 }
 
 export { attachTelemetryWebSocket, broadcastTelemetry };
