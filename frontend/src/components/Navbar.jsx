@@ -10,66 +10,45 @@ export default function Navbar() {
     navigate("/login");
   }
 
+  const initial = operator?.name?.trim()?.charAt(0).toUpperCase() || "U";
+
   return (
     <>
       <aside className="sidebar">
-        <Link to="/" className="sidebar-brand">
+        <Link to="/" className="sidebar-brand" aria-label="Fleet Command dashboard">
           <span className="brand-icon">✥</span>
-          <span>
-            Fleet
-            <strong>Command</strong>
-          </span>
+          <span>Fleet<strong>Command</strong></span>
         </Link>
 
-        <nav className="sidebar-nav">
-          <NavLink to="/" end className="sidebar-link">
-            <span>▦</span>
-            Dashboard
-          </NavLink>
-
-          <NavLink to="/missions" className="sidebar-link">
-            <span>➤</span>
-            Missions
-          </NavLink>
+        <nav className="sidebar-nav" aria-label="Main navigation">
+          <NavLink to="/" end className="sidebar-link"><span aria-hidden="true">⌂</span>Dashboard</NavLink>
+          <NavLink to="/missions" className="sidebar-link"><span aria-hidden="true">➤</span>Missions</NavLink>
         </nav>
 
         <div className="sidebar-bottom">
-          <NavLink to="/settings" className="sidebar-extra">
-            <span>⚙</span>
-            Settings
-          </NavLink>
-
-          <NavLink to="/help" className="sidebar-extra">
-            <span>?</span>
-            Help
-          </NavLink>
-
+          <NavLink to="/settings" className="sidebar-extra"><span aria-hidden="true">⚙</span>Settings</NavLink>
+          <NavLink to="/help" className="sidebar-extra"><span aria-hidden="true">?</span>Help</NavLink>
           {operator && (
             <div className="sidebar-account">
-              <div className="account-avatar">
-                {operator.name?.charAt(0).toUpperCase() || "U"}
-              </div>
+              <div className="account-avatar">{initial}</div>
               <span>{operator.name}</span>
               <span className="account-chevron">⌄</span>
             </div>
           )}
-
-          <button className="sidebar-logout" onClick={handleLogout}>
-            <span>⇥</span>
-            Log out
-          </button>
+          <button className="sidebar-logout" onClick={handleLogout}><span aria-hidden="true">⇥</span>Log out</button>
         </div>
       </aside>
 
       <header className="topbar">
-        <div className="topbar-spacer" />
+        <div className="topbar-context">
+          <span className="topbar-context-mark">FC</span>
+          <span>Fleet Command <i>/</i> Operations</span>
+        </div>
         <div className="topbar-account">
-          <span className="notification-icon">♧</span>
-          <div className="account-avatar">
-            {operator?.name?.charAt(0).toUpperCase() || "U"}
-          </div>
+          <span className="notification-icon" aria-label="Notifications">♧</span>
+          <div className="account-avatar">{initial}</div>
           <span>{operator?.name || "Operator"}</span>
-          <span>⌄</span>
+          <span className="account-chevron">⌄</span>
         </div>
       </header>
     </>
