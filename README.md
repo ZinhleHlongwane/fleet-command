@@ -110,6 +110,26 @@ Each drone has its own detail page containing:
 
 The tactical map currently uses the drones' stored grid coordinates. It is not GPS tracking or a live WebSocket feed.
 
+## Project screenshots
+
+The screenshots below show the application interface, including the dashboard and its main pages.
+
+> **To add the images locally:** Download the [cropped screenshot archive](https://github.com/ZinhleHlongwane/fleet-command/tree/docs/add-project-screenshots/screenshots) and extract the `screenshots/` folder into the repository root. The image links below use these paths.
+
+| Dashboard and fleet overview | Fleet map and monitoring |
+|---|---|
+| ![Fleet Command screenshot 01](screenshots/fleet-01.jpg) | ![Fleet Command screenshot 02](screenshots/fleet-02.jpg) |
+| ![Fleet Command screenshot 03](screenshots/fleet-03.jpg) | ![Fleet Command screenshot 04](screenshots/fleet-04.jpg) |
+| ![Fleet Command screenshot 05](screenshots/fleet-05.jpg) | ![Fleet Command screenshot 06](screenshots/fleet-06.jpg) |
+| ![Fleet Command screenshot 07](screenshots/fleet-07.jpg) | ![Fleet Command screenshot 08](screenshots/fleet-08.jpg) |
+| ![Fleet Command screenshot 09](screenshots/fleet-09.jpg) | ![Fleet Command screenshot 10](screenshots/fleet-10.jpg) |
+| ![Fleet Command screenshot 11](screenshots/fleet-11.jpg) | ![Fleet Command screenshot 12](screenshots/fleet-12.jpg) |
+| ![Fleet Command screenshot 13](screenshots/fleet-13.jpg) | ![Fleet Command screenshot 14](screenshots/fleet-14.jpg) |
+| ![Fleet Command screenshot 15](screenshots/fleet-15.jpg) | ![Fleet Command screenshot 16](screenshots/fleet-16.jpg) |
+| ![Fleet Command screenshot 17](screenshots/fleet-17.jpg) | ![Fleet Command screenshot 18](screenshots/fleet-18.jpg) |
+| ![Fleet Command screenshot 19](screenshots/fleet-19.jpg) | ![Fleet Command screenshot 20](screenshots/fleet-20.jpg) |
+| ![Fleet Command screenshot 21](screenshots/fleet-21.jpg) | ![Fleet Command screenshot 22](screenshots/fleet-22.jpg) |
+
 ## Run it
 
 ### 1. Start PostgreSQL
