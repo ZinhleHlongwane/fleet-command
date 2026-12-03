@@ -1,14 +1,58 @@
-import { rateLimit } from "express-rate-limit";
+import type { RequestHandler } from "express";
 
-// Shared factory keeps the limits easy to test without waiting for real windows.
-export function createRateLimiter(limit: number, windowMs: number, message: string) {
-  return rateLimit({
-    windowMs,
-    limit,
-    standardHeaders: "draft-8",
-    legacyHeaders: false,
-    message: { error: message },
-  });
+interface ClientWindow {
+  count: number;
+  resetAt: number;
+}
+
+/**
+ * Creates a per-process, per-IP fixed-window rate limiter.
+ * For multi-instance deployments, replace the in-memory store with a
+ * shared store such as Redis so limits apply across every application instance.
+ */
+export function createRateLimiter(
+  limit: number,
+  windowMs: number,
+  message: string
+): RequestHandler {
+  const clients = new Map<string, ClientWindow>();
+
+  return (req, res, next) => {
+    const now = Date.now();
+    const clientKey = req.ip || req.socket.remoteAddress || "unknown";
+    let clientWindow = clients.get(clientKey);
+
+    if (!clientWindow || now >= clientWindow.resetAt) {
+      clientWindow = { count: 0, resetAt: now + windowMs };
+      clients.set(clientKey, clientWindow);
+    }
+
+    // Bound memory use by pruning expired client entries when the map grows.
+    if (clients.size > 10_000) {
+      for (const [key, value] of clients) {
+        if (now >= value.resetAt) clients.delete(key);
+      }
+    }
+
+    res.setHeader("X-RateLimit-Limit", String(limit));
+    res.setHeader(
+      "X-RateLimit-Remaining",
+      String(Math.max(0, limit - clientWindow.count - 1))
+    );
+    res.setHeader("X-RateLimit-Reset", String(Math.ceil(clientWindow.resetAt / 1000)));
+
+    if (clientWindow.count >= limit) {
+      res.setHeader(
+        "Retry-After",
+        String(Math.max(1, Math.ceil((clientWindow.resetAt - now) / 1000)))
+      );
+      res.status(429).json({ error: message });
+      return;
+    }
+
+    clientWindow.count += 1;
+    next();
+  };
 }
 
 // General API protection: 300 requests per client IP every 15 minutes.
