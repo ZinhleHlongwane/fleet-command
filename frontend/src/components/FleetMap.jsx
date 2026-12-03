@@ -1,7 +1,7 @@
 
 import { Link } from "react-router-dom";
 
-export default function FleetMap({ drones = [] }) {
+export default function FleetMap({ drones = [], socketConnected = false }) {
   const width = 900;
   const height = 440;
   const padding = 55;
@@ -48,9 +48,9 @@ export default function FleetMap({ drones = [] }) {
           <p>Drone positions across the operational grid.</p>
         </div>
 
-        <span className="map-live-indicator">
+        <span className={"map-live-indicator " + (socketConnected ? "connected" : "disconnected")}>
           <span />
-          LIVE
+          {socketConnected ? "LIVE" : "RECONNECTING"}
         </span>
       </div>
 
