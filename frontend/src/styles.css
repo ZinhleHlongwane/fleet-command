@@ -1638,3 +1638,7 @@ main {
   .redesigned-stats .stat-card { min-height: 105px; }
   .fleet-status-content { flex-wrap: wrap; }
 }
+
+.topbar-context { display: flex; align-items: center; gap: 0.65rem; color: #9eabc8; font-size: 0.82rem; }
+.topbar-context i { color: #566584; font-style: normal; padding: 0 0.25rem; }
+.topbar-context-mark { display: grid; place-items: center; width: 28px; height: 28px; border: 1px solid #5143b7; border-radius: 8px; color: #b8a8ff; background: rgba(113, 91, 237, 0.13); font-size: 0.65rem; font-weight: 800; letter-spacing: 0.5px; }
