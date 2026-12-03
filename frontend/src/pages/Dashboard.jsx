@@ -17,6 +17,57 @@ export default function Dashboard() {
   const [callSign, setCallSign] = useState("");
   const [model, setModel] = useState("");
 
+  const [socketConnected, setSocketConnected] = useState(false);
+
+  useEffect(() => {
+    let socket;
+    let reconnectTimer;
+    let disposed = false;
+
+    function connect() {
+      if (disposed) return;
+      const protocol = window.location.protocol === "https:" ? "wss:" : "ws:";
+      socket = new WebSocket(protocol + "//" + window.location.host + "/ws");
+
+      socket.onopen = () => setSocketConnected(true);
+      socket.onmessage = (event) => {
+        try {
+          const message = JSON.parse(event.data);
+          if (message.type !== "telemetry" || !message.data) return;
+          const reading = message.data;
+          setDrones((current) => current.map((drone) =>
+            String(drone.id) === String(reading.drone_id)
+              ? {
+                  ...drone,
+                  battery_percent: reading.battery_percent,
+                  pos_x: reading.pos_x,
+                  pos_y: reading.pos_y,
+                  last_seen_at: reading.recorded_at,
+                }
+              : drone
+          ));
+        } catch {
+          setError("Received an unreadable live telemetry update.");
+        }
+      };
+      socket.onclose = () => {
+        setSocketConnected(false);
+        if (!disposed) reconnectTimer = window.setTimeout(connect, 3000);
+      };
+      socket.onerror = () => socket.close();
+    }
+
+    connect();
+    return () => {
+      disposed = true;
+      window.clearTimeout(reconnectTimer);
+      if (socket) {
+        socket.onclose = null;
+        socket.close();
+      }
+    };
+  }, []);
+
   async function loadData() {
     try {
       const [droneData, missionData] = await Promise.all([
@@ -164,7 +215,7 @@ export default function Dashboard() {
       </section>
 
       <div className="dashboard-lower-grid">
-  <FleetMap drones={drones} />
+  <FleetMap drones={drones} socketConnected={socketConnected} />
 
   <section className="dashboard-panel">
     <div className="section-heading">
